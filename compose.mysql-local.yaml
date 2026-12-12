@@ -1,0 +1,18 @@
+# Variante enseignant : utiliser le MySQL déjà installé sur Windows.
+# Exécution : docker compose -f compose.mysql-local.yaml up --build -d
+services:
+  web:
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    build: .
+    ports:
+      - "127.0.0.1:8082:80"
+    volumes:
+      - ./docs:/var/www/html
+    environment:
+      DB_HOST: host.docker.internal
+      DB_PORT: "3306"
+      DB_NAME: ${DB_NAME:-lrec}
+      DB_USER: ${DB_USER:-root}
+      DB_PASSWORD: ${DB_PASSWORD:-root}
+

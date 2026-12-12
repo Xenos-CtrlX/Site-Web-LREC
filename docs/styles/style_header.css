@@ -1,0 +1,81 @@
+/* En-tête : display, margin et padding sont faits avec Bootstrap 5 dans entete.php.
+   Ici seulement les couleurs, polices et tailles. Les couleurs viennent de style_general.css */
+
+.lrec-header {
+  background: var(--lrec-blanc);
+  font-family: Arial, sans-serif;
+  z-index: 1020;
+}
+
+.lrec-topbar {
+  background: var(--lrec-blue);
+  color: var(--lrec-blanc);
+  font-size: 12px;
+  font-family: "Trebuchet MS", sans-serif;
+}
+
+.lrec-topbar a {
+  color: var(--lrec-blanc);
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+.lrec-navbar {
+  min-height: 65px;
+  border-bottom: 1px solid #ddd;
+}
+
+.Logo { height: 55px; }
+
+/* ========== Menu ========== */
+.lrec-menu .nav-link {
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.dropdown-item {
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+/* Couleurs des boutons de navigation (survol, Inscription, Connexion) :
+   définies UNE seule fois dans style_general.css, pour l'en-tête et le pied de page. */
+
+/* Sous-menu Programmes au survol */
+.dropdown-item.Educatif:hover,
+.dropdown-item.Educatif:active,
+.dropdown-item.Educatif:focus-visible { background: var(--lrec-sky); }
+.dropdown-item.Techno:hover,
+.dropdown-item.Techno:active,
+.dropdown-item.Techno:focus-visible { background: var(--lrec-yellow); color: var(--lrec-text-gris); }
+.dropdown-item.Sport:hover,
+.dropdown-item.Sport:active,
+.dropdown-item.Sport:focus-visible { background: var(--lrec-pink); }
+.dropdown-item.Entrepreneuriat:hover,
+.dropdown-item.Entrepreneuriat:active,
+.dropdown-item.Entrepreneuriat:focus-visible { background: var(--lrec-green); color: var(--lrec-text-gris); }
+.dropdown-item.Camps:hover,
+.dropdown-item.Camps:active,
+.dropdown-item.Camps:focus-visible { background: var(--lrec-sky); }
+.dropdown-item.Tous:hover,
+.dropdown-item.Tous:active,
+.dropdown-item.Tous:focus-visible { background: var(--lrec-sky); }
+.dropdown-item.Horaires:hover,
+.dropdown-item.Horaires:active,
+.dropdown-item.Horaires:focus-visible { background: var(--lrec-blue); color: var(--lrec-blanc); }
+
+/* ========== Fenêtre de connexion ========== */
+.lrec-login-modal { border-radius: 16px; }
+.lrec-modal-logo { width: 70px; }
+
+.lrec-login-modal h2 {
+  font-size: 1.4rem;
+  color: var(--lrec-blue);
+}
+
+.lrec-login-modal p {
+  color: #666;
+  font-size: 14px;
+}

@@ -1,0 +1,48 @@
+/* ==========================================================================
+   Palette LREC : SOURCE UNIQUE des couleurs.
+   Importée par style_general.css (site public) ET style_gestion.css
+   (espace parent / administration), donc les deux restent toujours identiques.
+   ========================================================================== */
+:root {
+  /* Couleurs du logo LREC */
+  --lrec-blue: #1E6DB4;
+  --lrec-sky: #1AB6E0;
+  --lrec-yellow: #fce607;
+  --lrec-pink: #fd316a;
+  --lrec-green: #5dde45;
+
+  /* Versions foncées (hover) */
+  --lrec-blue-fonce: #11518A;
+  --lrec-sky-fonce: #0895BD;
+  --lrec-yellow-fonce: #F0B913;
+  --lrec-pink-fonce: #E81A54;
+  --lrec-green-fonce: #45C23C;
+
+  /* Textes et blanc */
+  --lrec-text-gris: #333333;
+  --lrec-text-blanc: #f5f9fb;
+  --lrec-text-fonce: #0b2a40; /* texte lisible sur le bleu clair */
+  --lrec-blanc: #ffffff;
+}
+
+/* Bande des quatre couleurs (en-tête du site ET de l'espace membre) */
+.Bande-Couleurs {
+  display: block;
+  width: 100%;
+  padding-bottom: 8px;
+  background-image:
+    linear-gradient(90deg,
+      var(--lrec-sky) 0% 22%,
+      var(--lrec-yellow) 25% 50%,
+      var(--lrec-pink) 55% 75%,
+      var(--lrec-green) 80% 100%),
+    /* 2e dégradé : ligne foncée dessous */
+    linear-gradient(90deg,
+      var(--lrec-sky-fonce) 0% 22%,
+      var(--lrec-yellow-fonce) 25% 50%,
+      var(--lrec-pink-fonce) 55% 75%,
+      var(--lrec-green-fonce) 80% 100%);
+  background-size: 100% 6px, 100% 2px;
+  background-position: bottom 2px left 0, bottom 0 left 0;
+  background-repeat: no-repeat;
+}

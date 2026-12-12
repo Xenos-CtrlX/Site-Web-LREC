@@ -1,0 +1,96 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+.lrec-navbar {
+    position: relative;
+    display: flex;
+    z-index: 2;
+}
+
+.Menu-Prog {
+    position: absolute;
+    top: 100%;
+    /* Collée exactement sous la première nav */
+    left: 0;
+    width: 100%;
+    /* Pleine largeur de la première nav */
+    background: #242424;
+    padding: 1rem 2rem;
+    border-top: 1px solid #333;
+
+    /* Cachée par défaut */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+}
+
+.lrec-menu {
+    list-style: none;
+    display: flex;
+    height: 100%;
+    gap: 2rem;
+}
+
+.lrec-menu>li {
+    display: flex;
+    align-items: center;
+    height: 100%;
+}
+
+.Menu-Prog {
+    position: absolute;
+    top: 100%;
+    /* Collée exactement sous la première nav */
+    left: 0;
+    width: 100%;
+    /* Pleine largeur de la première nav */
+    background: whitesmoke;
+    padding: 1rem 2rem;
+    border-top: 1px solid #333;
+    border-bottom: 1px solid #333;
+
+    /* Cachée par défaut */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+    z-index: 1;
+}
+
+
+/* Révélation au survol du <li> parent */
+.programmes:hover .Menu-Prog {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* Liens horizontaux dans la deuxième barre */
+.menu-links {
+    list-style: none;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    /* Ou 'flex-start' */
+    gap: 2.5rem;
+}
+
+.sub-link {
+    text-decoration: none;
+    background-color: var(--lrec-blue);
+    color: var(--lrec-blanc);
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+.menu-links a:hover {
+    text-decoration: none;
+    background-color: var(--lrec-blue-fonce);
+    color: var(--lrec-blanc);
+    border-radius: 10px;
+    font-weight: bold;
+}

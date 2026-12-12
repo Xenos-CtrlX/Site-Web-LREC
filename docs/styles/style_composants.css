@@ -1,0 +1,355 @@
+/* ==========================================================================
+   Composants partagés : site public + espace parent + administration.
+   Dépend de style_palette.css (importé par style_general.css / style_gestion.css).
+   ========================================================================== */
+
+/* ========== Formulaires ==========
+   Modèle : les formulaires de l'espace parent (carte blanche avec liseré bleu clair à gauche,
+   champs Bootstrap simples, bouton rose). Aucune barre de couleur derrière les champs. */
+
+/* Formulaire sur une seule ligne (espace parent / administration) : pas de fond */
+.form-bande {
+  background: transparent;
+  padding: 0;
+}
+
+.form-bande .form-label {
+  margin: 0 0 4px;
+  color: var(--lrec-text-gris);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.form-bande .btn { width: 100%; white-space: nowrap; }
+.form-bande .actions .btn { width: auto; }
+
+/* Carte qui contient un formulaire de page */
+.form-panneau {
+  max-width: 640px;
+  margin: 0 auto 8px;
+  padding: 20px;
+  background: var(--lrec-blanc);
+  border: 1px solid #dce9ee;
+  border-left: 5px solid var(--lrec-sky);
+  border-radius: 12px;
+  text-align: left;
+  transition: box-shadow .2s ease, border-color .2s ease;
+}
+
+.form-panneau:hover,
+.form-panneau:active,
+.form-panneau:focus-visible {
+  border-color: var(--lrec-sky);
+  box-shadow: 0 10px 24px rgba(30, 109, 180, .11);
+}
+
+.form-panneau .req-note { color: var(--lrec-text-gris); }
+
+/* Formulaire empilé : un champ sous l'autre, sans fond */
+.form-champs .champ {
+  margin-bottom: 14px;
+  text-align: left;
+}
+
+.form-champs .champ > label,
+.form-champs .champ .form-label {
+  display: block;
+  margin: 0 0 4px;
+  color: var(--lrec-text-gris);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.form-champs .champ .form-check-label { color: var(--lrec-text-gris); font-weight: 400; }
+.req { color: var(--lrec-pink); font-weight: 700; }
+
+.form-champs .form-control:focus,
+.form-champs .form-select:focus,
+.form-bande .form-control:focus,
+.form-bande .form-select:focus {
+  border-color: var(--lrec-sky);
+  box-shadow: 0 0 0 .2rem rgba(26, 182, 224, .2);
+}
+
+.form-champs .btn-envoyer {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 8px 16px;
+  border: 1px solid var(--lrec-pink);
+  border-radius: 6px;
+  background: var(--lrec-pink);
+  color: var(--lrec-blanc);
+  font-weight: 600;
+  transition: background-color .2s ease, border-color .2s ease;
+}
+
+.form-champs .btn-envoyer:hover,
+.form-champs .btn-envoyer:focus,
+.form-champs .btn-envoyer:active,
+.form-champs .btn-envoyer:focus-visible { background: var(--lrec-pink-fonce); border-color: var(--lrec-pink-fonce); }
+
+.form-champs .btn-envoyer.btn-envoyer-bleu { background: var(--lrec-blue); border-color: var(--lrec-blue); }
+.form-champs .btn-envoyer.btn-envoyer-bleu:hover,
+.form-champs .btn-envoyer.btn-envoyer-bleu:focus,
+.form-champs .btn-envoyer.btn-envoyer-bleu:active,
+.form-champs .btn-envoyer.btn-envoyer-bleu:focus-visible { background: var(--lrec-blue-fonce); border-color: var(--lrec-blue-fonce); }
+
+/* Boutons de formulaire / d'action */
+.btn-lrec {
+  background: var(--lrec-pink);
+  border-color: var(--lrec-pink);
+  color: var(--lrec-blanc);
+  font-weight: 600;
+}
+
+.btn-lrec:hover,
+.btn-lrec:focus,
+.btn-lrec:active,
+.btn-lrec:focus-visible {
+  background: var(--lrec-pink-fonce);
+  border-color: var(--lrec-pink-fonce);
+  color: var(--lrec-blanc);
+}
+
+/* Bouton « Se déconnecter » : même rose que le reste de la palette */
+.btn-deconnexion {
+  background: transparent;
+  border: 1px solid var(--lrec-pink);
+  color: var(--lrec-pink-fonce);
+  font-weight: 600;
+}
+
+.btn-deconnexion:hover,
+.btn-deconnexion:focus,
+.btn-deconnexion:active,
+.btn-deconnexion:focus-visible {
+  background: var(--lrec-pink);
+  border-color: var(--lrec-pink);
+  color: var(--lrec-blanc);
+}
+
+/* Bouton « Retour au site » : rose LREC (classe .btn-pink) */
+.btn-retour-lrec {
+  display: inline-block;
+  padding: 10px 20px;
+  background: var(--lrec-blue);
+  border: 1px solid var(--lrec-blue);
+  border-radius: 8px;
+  color: var(--lrec-blanc);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color .2s ease, transform .2s ease;
+}
+
+.btn-retour-lrec:hover,
+.btn-retour-lrec:focus,
+.btn-retour-lrec:active,
+.btn-retour-lrec:focus-visible {
+  background: var(--lrec-blue-fonce);
+  border-color: var(--lrec-blue-fonce);
+  color: var(--lrec-blanc);
+  transform: translateY(-1px);
+}
+
+.btn-retour-lrec.btn-pink,
+a.btn.btn-pink {
+  background: var(--lrec-pink);
+  border-color: var(--lrec-pink);
+  color: var(--lrec-blanc);
+}
+
+.btn-retour-lrec.btn-pink:hover,
+.btn-retour-lrec.btn-pink:focus,
+a.btn.btn-pink:hover,
+a.btn.btn-pink:focus,
+.btn-retour-lrec.btn-pink:active,
+.btn-retour-lrec.btn-pink:focus-visible,
+a.btn.btn-pink:active,
+a.btn.btn-pink:focus-visible {
+  background: var(--lrec-pink-fonce);
+  border-color: var(--lrec-pink-fonce);
+  color: var(--lrec-blanc);
+}
+
+/* ========== Messages de formulaire ========== */
+.Msg {
+  max-width: 640px;
+  margin: 0 auto 16px;
+  padding: 16px 20px;
+  border-radius: 4px;
+  text-align: left;
+}
+
+.Msg-ok { background: var(--lrec-green); color: var(--lrec-text-gris); }
+.Msg-err { background: var(--lrec-pink); color: var(--lrec-blanc); }
+.Msg ul { margin: 0; padding-left: 1.2rem; }
+
+.req-note { font-size: 14px; }
+
+/* Demander de l'aide : champs « personne référée » cachés tant que « Pour quelqu'un d'autre » n'est pas coché */
+.form-champs .ref-cache { display: none !important; }
+
+/* ========== Cartes image + légende ========== */
+.Carte {
+  height: 100%;
+  overflow: hidden;
+  background: var(--lrec-blanc);
+  border-radius: 12px;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, .15);
+}
+
+.Carte img {
+  display: block;
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.Carte h3 {
+  margin: 0;
+  padding: 16px;
+  font-size: 1.1rem;
+}
+
+/* ========== Horaires (page Horaires seulement) ========== */
+.Ho { min-height: 500px; }
+
+/* Couleur du programme choisi (même que ses boutons) */
+.Ho { --prog: var(--lrec-sky); --prog-fonce: var(--lrec-sky-fonce); --prog-texte: var(--lrec-text-fonce); }
+.Ho[data-couleur="sky"]    { --prog: var(--lrec-sky);    --prog-fonce: var(--lrec-sky-fonce);    --prog-texte: var(--lrec-text-fonce); }
+.Ho[data-couleur="yellow"] { --prog: var(--lrec-yellow); --prog-fonce: var(--lrec-yellow-fonce); --prog-texte: var(--lrec-text-gris); }
+.Ho[data-couleur="pink"]   { --prog: var(--lrec-pink);   --prog-fonce: var(--lrec-pink-fonce);   --prog-texte: var(--lrec-blanc); }
+.Ho[data-couleur="green"]  { --prog: var(--lrec-green);  --prog-fonce: var(--lrec-green-fonce);  --prog-texte: var(--lrec-text-gris); }
+.Ho[data-couleur="blue"]   { --prog: var(--lrec-blue);   --prog-fonce: var(--lrec-blue-fonce);   --prog-texte: var(--lrec-blanc); }
+
+/* Liste déroulante : texte centré */
+.Ho select {
+  width: 320px;
+  max-width: 100%;
+  text-align: center;
+  text-align-last: center;
+}
+
+/* Un tableau par programme : seul celui choisi (.active) est affiché */
+.schedule-wrap { display: none; max-width: 1000px; }
+.schedule-wrap.active { display: block; }
+
+.schedule-table {
+  width: 100%;
+  background-color: var(--lrec-blanc);
+}
+
+.schedule-table th {
+  background-color: var(--lrec-blue);
+  color: var(--lrec-blanc);
+  font-family: 'Montserrat', sans-serif;
+  white-space: nowrap;
+}
+
+.schedule-table td { vertical-align: middle; }
+
+/* ----- Calendrier du mois ----- */
+.Ho-Cal { max-width: 1000px; }
+
+.Ho-Cal-Mois { min-width: 220px; font-size: 1.5rem; }
+
+.Ho-Cal-Btn {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--lrec-blue);
+  color: var(--lrec-blanc);
+  font-size: 1.6rem;
+  line-height: 1;
+  transition: background-color .2s ease;
+}
+
+.Ho-Cal-Btn:hover,
+.Ho-Cal-Btn:focus-visible,
+.Ho-Cal-Btn:active { background: var(--lrec-blue-fonce); }
+
+.Ho .Ho-Cal-Session {
+  color: var(--lrec-text-gris);
+  text-align: center;
+  text-align-last: center;
+}
+
+.Ho-Cal-Grille {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.Ho-Cal-Entete {
+  padding: 8px 0;
+  border-radius: 6px;
+  background: var(--lrec-blue);
+  color: var(--lrec-blanc);
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+}
+
+.Ho-Cal-Jour {
+  min-height: 110px;
+  padding: 6px;
+  background: var(--lrec-blanc);
+  border: 1px solid #dce9ee;
+  border-radius: 8px;
+  text-align: left;
+  font-size: 12px;
+  overflow: hidden;
+}
+
+.Ho-Cal-Jour.vide { background: transparent; border-color: transparent; }
+.Ho-Cal-Jour.aujourdhui { border: 2px solid var(--lrec-pink); }
+
+.Ho-Cal-Num { font-weight: 700; color: var(--lrec-blue); margin-bottom: 4px; }
+.Ho-Cal-NomJour { display: none; }
+
+.Ho-Cal-Act {
+  margin-bottom: 4px;
+  padding: 3px 5px;
+  border-left: 3px solid var(--prog-fonce);
+  border-radius: 4px;
+  background: var(--prog);
+  color: var(--prog-texte);
+  line-height: 1.25;
+}
+
+.Ho-Cal-Act strong { display: block; }
+
+/* Tablette : cases plus compactes */
+@media (max-width: 991px) {
+  .Ho-Cal-Jour { min-height: 90px; font-size: 11px; padding: 4px; }
+}
+
+/* Mobile : tableau en fiches, calendrier en liste des jours qui ont des activités */
+@media (max-width: 767px) {
+  .Ho h1 { font-size: 36px !important; }
+
+  .schedule-table thead { display: none; }
+  .schedule-table,
+  .schedule-table tbody,
+  .schedule-table tr,
+  .schedule-table td { display: block; width: 100%; }
+  .schedule-table tr { margin-bottom: 12px; border: 1px solid #dce9ee; border-left: 5px solid var(--prog, var(--lrec-blue)); border-radius: 10px; overflow: hidden; }
+  .schedule-table td { border: 0 !important; text-align: left; padding: 6px 12px; }
+  .schedule-table td[data-label]::before { content: attr(data-label); display: inline-block; margin-right: 8px; padding: 2px 8px; border-radius: 4px; background: var(--prog, var(--lrec-blue)); color: var(--prog-texte, var(--lrec-blanc)); font-weight: 700; }
+  .schedule-table.table-bordered > :not(caption) > * > * { border-width: 0; }
+
+  .Ho-Cal-Grille { display: block; }
+  .Ho-Cal-Entete,
+  .Ho-Cal-Jour.vide,
+  .Ho-Cal-Jour.sans { display: none; }
+  .Ho-Cal-Jour { min-height: 0; margin-bottom: 8px; padding: 10px 12px; font-size: 14px; }
+  .Ho-Cal-NomJour { display: inline; text-transform: capitalize; }
+  .Ho-Cal-Act strong { display: inline; }
+}
+
+/* Inscription envoyée hors connexion : en attente de connexion pour être sauvegardée */
+.Msg-attente { background: var(--lrec-blanc); color: var(--lrec-text-gris); border-left: 5px solid var(--lrec-sky); }
+.Msg-attente p { text-align: center !important; text-align-last: center !important; }
+.info-connexion { font-size: 14px; color: var(--lrec-text-gris); background: #eaf7fc; border-radius: 8px; padding: 8px 12px; text-align: left !important; text-align-last: left !important; }

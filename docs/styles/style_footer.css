@@ -1,0 +1,45 @@
+/*
+  Pied de page : display, margin et padding sont faits avec Bootstrap 5 dans pied.php.
+  Ici seulement les couleurs, polices et tailles. Les couleurs viennent de style_general.css
+*/
+
+.Footer {
+  background: var(--lrec-blanc);
+  color: var(--lrec-text-gris);
+  font-family: Arial, sans-serif;
+  border-top: 1px solid #ddd;
+}
+
+.Logo_Footer { width: 90px; }
+
+.Footer h5 {
+  color: var(--lrec-blue);
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.Footer p { font-size: 13px; }
+
+.Footer .Liens a {
+  width: fit-content;
+  color: var(--lrec-text-gris);
+  font-size: 13px;
+  border-radius: 5px;
+}
+
+/* Couleurs des liens de navigation : définies dans style_general.css (identiques à l'en-tête) */
+
+.Footer .contact-ligne a { color: var(--lrec-text-gris); }
+.Footer .contact-ligne a:hover,
+.Footer .contact-ligne a:active,
+.Footer .contact-ligne a:focus-visible { color: var(--lrec-blue); }
+
+.Bandeau_Bas {
+  background: var(--lrec-green);
+  color: var(--lrec-text-gris);
+  font-size: 13px;
+  font-family: "Trebuchet MS", sans-serif;
+}
+
+/* Liens légaux du bandeau du bas */
+.Bandeau_Bas a { color: inherit; text-decoration: underline; }

@@ -1,0 +1,615 @@
+/* Polices Google Fonts "Montserrat" et "Open Sans" */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Open+Sans:wght@400;500;600;700&display=swap');
+
+/* Palette (style_palette.css) et composants partagés (style_composants.css) :
+   chargés par partiels/entete.php AVANT ce fichier, avec ?v= pour ne jamais garder une vieille version en cache. */
+
+/* ========== Base ========== */
+body {
+  /* Le body remplit le viewport */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--lrec-text-blanc);
+  font-family: 'Open Sans', Arial, sans-serif;
+  font-size: 16px;
+}
+
+main {
+  flex: 1; /* retire l'espace entre le header et le footer */
+  display: flex;
+  flex-direction: column;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: bold;
+  color: var(--lrec-blue);
+  text-align: center;
+}
+
+a { text-decoration: none; }
+
+/* La bande des quatre couleurs (.Bande-Couleurs) est dans style_palette.css */
+
+/* ========== Texte ========== */
+.Grand-Titre {
+  font-size: 60px;
+  font-weight: bold;
+  color: var(--lrec-blue);
+}
+
+.Sous-Titre {
+  color: var(--lrec-pink);
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.Titre-Section {
+  font-size: 40px;
+  font-weight: bold;
+}
+
+.Texte-gris,
+.Texte-blanc {
+  font-size: 18px;
+  text-wrap: pretty;
+}
+
+/* Paragraphes : texte justifié, bloc centré (Bootstrap 5 n'a pas d'utilitaire
+   « justify » : .text-justify joue ce rôle, avec .mx-auto de Bootstrap pour centrer le bloc) */
+.text-justify,
+main p {
+  text-align: justify;
+  text-align-last: center; /* la dernière ligne reste centrée */
+  text-justify: inter-word;
+  hyphens: auto;
+}
+
+main p {
+  max-width: 62rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Les utilitaires Bootstrap text-start / text-end / text-center gardent la priorité s'ils sont demandés */
+
+.Texte-gris { color: var(--lrec-text-gris); }
+.Texte-blanc { color: var(--lrec-text-blanc); }
+
+/* ========== Liens simples (sans classe) ==========
+   Bande du haut, pied de page, liens dans le texte : effet au survol (ordinateur), au toucher (mobile) et au clavier. */
+a:not([class]) { transition: opacity .2s ease; }
+a:not([class]):is(:hover, :active, :focus-visible) { opacity: .7; text-decoration: underline; }
+
+/* ========== Boutons ========== */
+.Btn>a {
+  border-radius: 10px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.btn-pink   { background-color: var(--lrec-pink);   color: var(--lrec-text-blanc); }
+.btn-green  { background-color: var(--lrec-green);  color: var(--lrec-text-gris); }
+.btn-sky    { background-color: var(--lrec-sky);    color: var(--lrec-text-blanc); }
+.btn-yellow { background-color: var(--lrec-yellow); color: var(--lrec-text-gris); }
+.btn-blue   { background-color: var(--lrec-blue);   color: var(--lrec-text-blanc); }
+
+/* Survol (ordinateur), toucher (mobile : :active) et clavier (:focus-visible) : couleur plus foncée */
+:is(.btn-pink, .btn-green, .btn-sky, .btn-yellow, .btn-blue) { transition: background-color .2s ease, transform .2s ease; }
+:is(.btn-pink, .btn-green, .btn-sky, .btn-yellow, .btn-blue):is(:hover, :active, :focus-visible) { transform: translateY(-1px); }
+.btn-pink:is(:hover, :active, :focus-visible)   { background-color: var(--lrec-pink-fonce);   color: var(--lrec-text-blanc); }
+.btn-green:is(:hover, :active, :focus-visible)  { background-color: var(--lrec-green-fonce);  color: var(--lrec-text-gris); }
+.btn-sky:is(:hover, :active, :focus-visible)    { background-color: var(--lrec-sky-fonce);    color: var(--lrec-text-blanc); }
+.btn-yellow:is(:hover, :active, :focus-visible) { background-color: var(--lrec-yellow-fonce); color: var(--lrec-text-gris); }
+.btn-blue:is(:hover, :active, :focus-visible)   { background-color: var(--lrec-blue-fonce);   color: var(--lrec-text-blanc); }
+
+/* ========== Fonds de section ========== */
+.Bg-pink { background-color: var(--lrec-pink); }
+.Bg-green { background-color: var(--lrec-green); }
+.Bg-sky,
+.Vis,
+.Progs .accordion-body,
+.camp-act,
+.int-acc-adapt,
+.int-appro,
+.Obj,
+.PuC { background-color: var(--lrec-sky); }
+.Bg-yellow { background-color: var(--lrec-yellow); }
+.Bg-blue { background-color: var(--lrec-blue); }
+
+/* Fonds bleu foncé */
+.sport-obj,
+.entre-obj,
+.int-obj { background-color: var(--lrec-blue-fonce); }
+
+.sport-act { background-color: var(--lrec-pink-fonce); }
+.entre-ate { background-color: var(--lrec-green-fonce); }
+.int-message { background-color: var(--lrec-green); }
+
+/* Textes sur fond vert ou jaune : toujours en gris foncé (lisibilité) */
+.Bg-green, .Bg-green :is(h1, h2, h3, h4, p, li),
+.Bg-yellow, .Bg-yellow :is(h1, h2, h3, h4, p, li),
+.entre-ate h2,
+.int-message h2,
+.int-message p { color: var(--lrec-text-gris); }
+
+/* Camp de jour : arrière-plan de la section Activités (photo sous un voile bleu clair) */
+.camp-act {
+  background-color: var(--lrec-sky);
+  background-image:
+    linear-gradient(rgba(26, 182, 224, .88), rgba(8, 149, 189, .92)),
+    url('../media/photos/photo12.jpeg');
+  background-size: cover;
+  background-position: center;
+}
+
+/* ========== Texte blanc sur fonds de couleur ========== */
+.Mess p,
+.Preuve h3, .Preuve p,
+.Mis p,
+.Vis h2, .Vis h3, .Vis p,
+.camp-act h2,
+.sport-act h2,
+.sport-obj h2, .sport-obj>div>p,
+.entre-obj h2, .entre-obj p, .entre-obj>div>div>div>ul>li,
+.int-acc-adapt p,
+.int-appro h2,
+.int-obj h2,
+.Obj h2, .Obj p,
+.PuC h2, .PuC p { color: var(--lrec-blanc); }
+
+.int-acc-adapt h2 { color: var(--lrec-blanc); }
+
+/* ========== Accueil ========== */
+.Valeur {
+  border-radius: 8px;
+  width: fit-content;
+}
+
+.Valeur h2,
+.Mis h2 {
+  color: var(--lrec-blanc);
+  font-size: 40px;
+}
+
+.Val {
+  background-color: var(--lrec-blanc);
+  text-wrap: balance;
+  border-radius: 10px;
+}
+
+.Mess a { border-radius: 10px; }
+
+/* Carrousel */
+.Car {
+  height: 230px;
+  background-color: var(--bg);
+}
+
+.Car h3 { width: 300px; height: 65px; }
+.Car p { max-width: 380px; max-height: 93px; }
+
+.Car h3,
+.Car a { background-color: var(--accent); }
+.Car a { transition: transform .2s ease, box-shadow .2s ease; }
+.Car a:is(:hover, :active, :focus-visible) { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(0, 0, 0, .2); }
+
+.Car h3,
+.Car a,
+.Car p { color: var(--text) !important; }
+
+.Car-Edu, .Car-Camp { --bg: var(--lrec-sky);    --accent: var(--lrec-sky-fonce);    --text: var(--lrec-text-blanc); }
+.Car-Tech           { --bg: var(--lrec-yellow); --accent: var(--lrec-yellow-fonce); --text: var(--lrec-text-gris); }
+.Car-Sport          { --bg: var(--lrec-pink);   --accent: var(--lrec-pink-fonce);   --text: var(--lrec-text-blanc); }
+.Car-Entre          { --bg: var(--lrec-green);  --accent: var(--lrec-green-fonce);  --text: var(--lrec-text-gris); }
+.Car-Aide           { --bg: var(--lrec-blue);   --accent: var(--lrec-blue-fonce);   --text: var(--lrec-text-blanc); }
+
+/* ========== À propos ========== */
+.Ap-Intro img,
+.Mis img { height: 380px; }
+
+.Mis p { max-width: 500px; }
+
+.Ap-Val>h2 {
+  font-weight: bold;
+  font-size: 40px;
+  text-align: center;
+}
+
+.Ap-Val h3 {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.Ap-Val p {
+  text-wrap: balance;
+  max-width: none;
+  margin-left: 0;
+  margin-right: 0;
+  text-align: inherit;
+  text-align-last: auto;
+  hyphens: manual;
+}
+
+.Ap-Val img {
+  width: 313px;
+  height: 268px;
+  object-fit: cover;
+}
+
+.Ap-Val :is(.Re, .As) :is(h3, p) { color: var(--lrec-text-gris); }
+
+/* Couleurs des valeurs limitées à À propos (.En sert aussi à la page Entrepreneuriat) */
+.Ap-Val :is(.En, .In, .Enc) :is(h3, p),
+.App h2, .App li,
+.Pro h1 { color: var(--lrec-text-blanc); }
+
+/* ========== Listes : bandes pleine largeur (modèle « Good_section ») ==========
+   Section sur fond bleu foncé, titre blanc, bandes rectangulaires
+   qui alternent bleu clair / vert, texte foncé centré, même largeur que les encadrés en .container. */
+.section-liste {
+  background: var(--lrec-blue-fonce);
+}
+
+.section-liste .Titre-Section,
+.section-liste h2,
+.section-liste > p,
+.section-liste .Texte-gris {
+  color: var(--lrec-blanc);
+}
+
+.liste-lrec {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0 calc(var(--bs-gutter-x, 1.5rem) * .5); /* même largeur que les encadrés en .container */
+  width: 100%;
+  display: grid;
+  gap: 21px;
+}
+
+.liste-lrec > li {
+  background: var(--lrec-sky);
+  color: var(--lrec-text-fonce);
+  font-weight: 400;
+  text-align: center;
+  padding: 22px 22px;
+  border: 0;
+  border-radius: 0;
+}
+
+.liste-lrec > li:nth-child(even) {
+  background: var(--lrec-green);
+}
+
+/* ========== Images ========== */
+/* Espace entre les images, même si une grille oublie les classes g-* de Bootstrap */
+.Cartes,
+.Galerie { --bs-gutter-x: 1.5rem; --bs-gutter-y: 1.5rem; }
+
+.Photo {
+  object-fit: cover;
+  border-radius: 30px;
+}
+
+/* ========== Formulaires ========== */
+.Form>h1 { font-size: 50px; }
+
+.Form button {
+  /* TODO : background-color (ancienne variable supprimée) */
+  color: var(--lrec-blanc);
+  border: none;
+  border-radius: 8px;
+}
+
+/* ========== Programmes ========== */
+/* Accordéon */
+.accordion-button {
+  background-color: var(--lrec-sky);
+  color: var(--lrec-blanc);
+  font-size: 26px;
+  font-weight: bold;
+}
+
+#programmes .accordion-button,
+#programmes .accordion-button:not(.collapsed) {
+  background-color: var(--lrec-sky);
+  color: var(--lrec-text-blanc);
+}
+
+/* ========== Entrepreneuriat - Approche ========== */
+.App-Text>ul>li {
+  font-size: 26px;
+  font-weight: 800;
+  color: #3f3f46;
+}
+
+.App-Photo {
+  height: 420px;
+  object-fit: cover;
+}
+
+/* ========== Aide ========== */
+.Serv {
+  /* TODO : background-color (ancienne variable supprimée) */
+  box-shadow: 4px 4px 30px rgba(0, 0, 0, .25);
+  min-height: 260px;
+}
+
+.Serv>ul>li {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.App-Liste>li {
+  /* TODO : background-color (ancienne variable supprimée) */
+  width: 220px;
+  height: 160px;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.Collab {
+  font-size: 32px;
+  font-weight: 600;
+}
+
+.Collab>a { font-weight: 800; /* TODO : color */ }
+
+/* ========== Partenaires ========== */
+.Intro .Pa-Photo {
+  height: 760px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+/* ========== Contact ========== */
+.Co-Carte {
+  height: 100%;
+  background: var(--lrec-blanc);
+  border: 1px solid #dce9ee;
+  border-left: 5px solid var(--lrec-sky);
+  border-radius: 12px;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.Co-Carte:hover,
+.Co-Carte:active,
+.Co-Carte:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(30, 109, 180, .18);
+}
+
+/* Quatre petits cubes (2 × 2), même taille, contenu centré verticalement */
+.Co-Carte { display: flex; flex-direction: column; justify-content: center; min-height: 150px; }
+.Co-Carte h3 { font-size: 1.1rem; text-align: left; white-space: nowrap; }
+.Co-Carte i { color: var(--lrec-blue); }
+/* Cartes de contact : pas de texte justifié ni de coupure automatique (règle « main p »),
+   pour ne pas casser l'adresse, le téléphone ou le courriel. */
+main .Co-Carte p { margin: 0; font-size: 15px; font-weight: 600; color: var(--lrec-text-gris); text-align: left !important; text-align-last: left !important; hyphens: none !important; }
+/* Courriel et téléphone : jamais coupés en deux */
+.Co-Carte a { white-space: nowrap; }
+/* Écran moyen (cartes plus étroites) : un peu moins de marge et de texte */
+@media (min-width: 992px) and (max-width: 1199px) {
+  .Co-Carte.p-4 { padding: 1.1rem !important; }
+  .Co-Carte p, .Co-Adresse { font-size: 14px; }
+}
+/* Adresse : une ligne par partie, sans couper « Curé-Labelle » ni le code postal */
+.Co-Adresse { margin: 0; font-style: normal; font-size: 15px; font-weight: 600; line-height: 1.5; color: var(--lrec-text-gris); }
+.Co-Adresse span { display: block; overflow-wrap: normal; word-break: normal; }
+.Co-Carte a { color: var(--lrec-blue); font-weight: 600; }
+.Co-Carte a:hover,
+.Co-Carte a:active,
+.Co-Carte a:focus-visible { color: var(--lrec-blue-fonce); text-decoration: underline; }
+
+.Co-Map { min-height: 450px; }
+
+.Co-Map iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 450px;
+  border: 0;
+  border-radius: 12px;
+}
+
+
+/* ========== Navigation : MÊMES couleurs dans l'en-tête et dans le pied de page ==========
+   Une seule définition pour les deux (:is) : impossible qu'elles se désynchronisent. */
+:is(.lrec-menu, .Footer) .Accueil:hover,
+:is(.lrec-menu, .Footer) .Accueil:active,
+:is(.lrec-menu, .Footer) .Accueil:focus-visible { background: var(--lrec-pink); color: var(--lrec-text-blanc); }
+
+:is(.lrec-menu, .Footer) :is(.A_Propos, .Contact):hover,
+:is(.lrec-menu, .Footer) :is(.A_Propos, .Contact):active,
+:is(.lrec-menu, .Footer) :is(.A_Propos, .Contact):focus-visible { background: var(--lrec-green); color: var(--lrec-text-gris); }
+
+:is(.lrec-menu, .Footer) :is(.Programmes, .Intervention):hover,
+:is(.lrec-menu, .Footer) :is(.Programmes, .Intervention):active,
+:is(.lrec-menu, .Footer) :is(.Programmes, .Intervention):focus-visible { background: var(--lrec-sky); color: var(--lrec-text-blanc); }
+
+:is(.lrec-menu, .Footer) .Partenaires:hover,
+:is(.lrec-menu, .Footer) .Partenaires:active,
+:is(.lrec-menu, .Footer) .Partenaires:focus-visible { background: var(--lrec-yellow); color: var(--lrec-text-gris); }
+
+/* Bouton rose : Inscrire mon enfant / Créer un compte */
+:is(.lrec-menu, .Footer) :is(.Inscription, .CreerCompte) {
+  background-color: var(--lrec-pink);
+  color: var(--lrec-text-blanc) !important;
+  font-weight: 600;
+  border-radius: 8px;
+}
+
+:is(.lrec-menu, .Footer) :is(.Inscription, .CreerCompte):hover,
+:is(.lrec-menu, .Footer) :is(.Inscription, .CreerCompte):active,
+:is(.lrec-menu, .Footer) :is(.Inscription, .CreerCompte):focus-visible { background-color: var(--lrec-pink-fonce); }
+
+/* Bouton bleu : Connexion / Mon espace / Déconnexion */
+:is(.lrec-menu, .Footer) :is(.lrec-account, .Compte) {
+  background-color: var(--lrec-blue);
+  color: var(--lrec-text-blanc) !important;
+  font-weight: 600;
+  border-radius: 8px;
+}
+
+:is(.lrec-menu, .Footer) :is(.lrec-account, .Compte):hover,
+:is(.lrec-menu, .Footer) :is(.lrec-account, .Compte):active,
+:is(.lrec-menu, .Footer) :is(.lrec-account, .Compte):focus-visible { background-color: var(--lrec-blue-fonce); }
+
+/* Pied de page : Connexion / Mon espace, Créer un compte et Inscrire mon enfant
+   restent des liens simples ; la couleur n'apparaît qu'au survol */
+.Footer :is(.Inscription, .CreerCompte, .Compte) {
+  background-color: transparent;
+  color: var(--lrec-text-gris) !important;
+  font-weight: normal;
+  border-radius: 5px;
+}
+
+.Footer :is(.Inscription, .CreerCompte):hover,
+.Footer :is(.Inscription, .CreerCompte):active,
+.Footer :is(.Inscription, .CreerCompte):focus-visible { background-color: var(--lrec-pink); color: var(--lrec-text-blanc) !important; }
+.Footer .Compte:hover,
+.Footer .Compte:active,
+.Footer .Compte:focus-visible { background-color: var(--lrec-blue); color: var(--lrec-text-blanc) !important; }
+
+/* ========== Partenaires ========== */
+.Part-Carte {
+  height: 100%;
+  background: var(--lrec-blanc);
+  border: 1px solid #dce9ee;
+  border-top: 5px solid var(--lrec-sky);
+  border-radius: 12px;
+  text-align: center;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.Part-Carte:hover,
+.Part-Carte:active,
+.Part-Carte:focus-visible { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(30, 109, 180, .18); }
+.Part-Carte h3 { font-size: 1.15rem; }
+.Part-Carte p { margin: 0; font-size: 15px; color: var(--lrec-text-gris); }
+.Part-Carte .Part-Logo { display: flex; align-items: center; justify-content: center; height: 110px; }
+.Part-Carte .Part-Logo img { max-height: 100%; max-width: 100%; object-fit: contain; }
+.Part-Carte .Part-Logo i { font-size: 3rem; color: var(--lrec-blue); }
+.Part-Carte a.Part-Lien { color: var(--lrec-blue); font-weight: 600; }
+.Part-Carte a.Part-Lien:hover,
+.Part-Carte a.Part-Lien:active,
+.Part-Carte a.Part-Lien:focus-visible { color: var(--lrec-blue-fonce); text-decoration: underline; }
+
+/* ========== Mobile ========== */
+@media (max-width: 767px) {
+  .Grand-Titre { font-size: 40px; }
+
+  .Intro img.Photo,
+  .Intro .Pa-Photo { height: 320px; }
+
+  .Co-Map { min-height: 300px; }
+}
+
+
+/* ==========================================================================
+   STANDARDISATION DES PAGES (modèle : Accueil)
+   Mêmes intros, mêmes titres, mêmes espacements, mêmes appels à l'action.
+   Les formulaires ne sont pas touchés ici.
+   ========================================================================== */
+
+/* Photo d'introduction : arrondie comme à l'Accueil, même hauteur partout, jamais collée */
+.Intro-Photo {
+  display: block;
+  height: 420px;
+  object-fit: cover;
+}
+
+/* Titres de section : même taille sur toutes les pages */
+.Titre-Section { font-size: clamp(1.9rem, 4vw, 2.5rem); }
+
+/* Titres sur fond de couleur foncée : blancs (comme les sections bleues de l'Accueil) */
+:is(.Bg-blue, .Bg-sky, .Vis, .Obj, .PuC, .camp-act, .sport-act, .sport-obj, .entre-obj,
+    .int-acc-adapt, .int-appro, .int-obj, .Pro.Bg-blue) > :is(h2, h3),
+:is(.Bg-blue, .Bg-sky, .Vis, .Obj, .PuC, .camp-act, .sport-act, .sport-obj, .entre-obj,
+    .int-acc-adapt, .int-appro, .int-obj) .Sec-Text :is(h2, h3),
+.entre-obj .App-Text :is(h2, li) { color: var(--lrec-blanc); }
+
+/* Appel à l'action en bas de page : comme celui de l'Accueil */
+.CTA h3 {
+  font-size: clamp(1.9rem, 4vw, 2.5rem);
+  margin-bottom: .75rem;
+}
+
+.CTA > div + div,
+.CTA > h3 ~ h3 { margin-top: 2.5rem; }
+
+.CTA .Btn > a,
+.Intro .Btn > a,
+.Ac .Btn > a { margin: .25rem; }
+
+/* Grilles de cartes et de photos : toujours un espace entre deux photos */
+.Cartes > [class*="col"],
+.Galerie > [class*="col"] { margin-bottom: 0; }
+
+/* Accueil : la section Valeurs ne déborde plus de l'écran */
+.Ac.Valeur.row { margin-left: 0; margin-right: 0; }
+.Val p { text-align: center; text-align-last: center; }
+
+/* Accueil : première photo (héros) et logo, toujours dans leurs proportions */
+.Intro .Logo_Complet { height: auto; }
+.Accueil-Photo {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  height: 620px;
+  margin: 0 auto;
+  object-fit: cover;
+  object-position: center 35%;
+}
+
+/* Accueil, « Une idée te trotte dans la tête ? » : la photo ne dépasse jamais sa colonne */
+.Mess-Photo {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  height: 380px;
+  margin: 0 auto;
+  object-fit: cover;
+}
+
+/* ========== Tablette ========== */
+@media (max-width: 991px) {
+  .Accueil-Photo { height: 480px; }
+  .Mess-Photo { height: 320px; }
+  .Intro-Photo { height: 360px; }
+  .Grand-Titre { font-size: 48px; }
+  .App-Photo { height: 320px; }
+}
+
+/* ========== Mobile ========== */
+@media (max-width: 767px) {
+  .Intro-Photo { height: 280px; }
+  .App-Photo { height: 220px; }
+
+  .Grand-Titre { font-size: 34px; overflow-wrap: break-word; hyphens: auto; }
+
+  /* Texte : centré, sans justification (évite les grands trous entre les mots).
+     Les formulaires gardent leur style. */
+  main p:not(.form-panneau p):not(.Form p) {
+    text-align: center;
+    text-align-last: auto;
+    hyphens: manual;
+  }
+
+  /* Accueil : photos du héros et du message moins hautes, centrées */
+  .Ac .Intro .Photo { height: 380px !important; width: 100%; object-fit: cover; margin-top: 1.5rem; }
+  .Ac.Mess .Photo { float: none !important; display: block; margin: 0 auto 1rem; width: 100% !important; height: 300px !important; object-fit: cover; }
+
+  /* Boutons : un par ligne, pleine largeur, faciles à toucher */
+  :is(.CTA, .Intro, .Ac) .Btn > a { display: block !important; width: 100%; margin: .5rem 0 !important; }
+
+  .Collab { font-size: 24px; }
+  .Serv > ul > li, .App-Liste > li { font-size: 17px; }
+}
+
+/* ========== Gabarit des pages de programme (vues/programme.php) ========== */
+.Prog-Col h2, .Prog-Col h3, .Prog-Col p { color: var(--lrec-blanc); }
+.Prog-Col h3 { font-size: 24px; }
+.Prog-Horaires { background: var(--lrec-blanc); }
+.Prog-Photos img { object-fit: cover; }

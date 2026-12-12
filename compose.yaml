@@ -1,0 +1,45 @@
+services:
+  web:
+    build: .
+    ports:
+      - "127.0.0.1:8082:80"
+    volumes:
+      - ./docs:/var/www/html
+    environment:
+      DB_HOST: db
+      DB_PORT: "3306"
+      DB_NAME: ${DB_NAME:-lrec}
+      # Utilisateur fixe : MySQL (Docker) interdit MYSQL_USER=root. DB_USER du .env ne sert qu'à compose.mysql-local.yaml.
+      DB_USER: lrec
+      DB_PASSWORD: ${DB_PASSWORD:?Copier .env.example en .env et définir DB_PASSWORD}
+    depends_on:
+      db:
+        condition: service_healthy
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: ${DB_NAME:-lrec}
+      MYSQL_USER: lrec
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Définir DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Définir DB_ROOT_PASSWORD}
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./docs/gestion/sql/lrec.sql:/docker-entrypoint-initdb.d/lrec.sql:ro
+    ports:
+      - "127.0.0.1:3307:3306"
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+  phpmyadmin:
+    image: phpmyadmin:5-apache
+    ports:
+      - "127.0.0.1:8081:80"
+    environment:
+      PMA_HOST: db
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  mysql_data:
